@@ -1,0 +1,33 @@
+if position and opt_sec_id:
+    curr_premium = get_option_premium(opt_sec_id)
+    if curr_premium > 0 and entry_premium > 0:
+        pnl_rs = (curr_premium - entry_premium) * LOT_SIZE
+        df_st = df.copy()
+        df_st['st'] = calc_supertrend(df_st)
+        st_bull = bool(df_st['st'].iloc[-1])
+        st_flip = (position=='CE' and not st_bull) or (position=='PE' and st_bull)
+        log(f'IN TRADE {opt_symbol}  Entry={entry_premium:.2f}  Now={curr_premium:.2f}  PnL=Rs.{pnl_rs:,.0f}','INFO')
+        if pnl_rs <= -SL_RS:
+            log(f'SL HIT  PnL=Rs.{pnl_rs:,.0f}','EXIT')
+            close_option_order(opt_sec_id,opt_symbol); position=None; opt_sec_id=None
+        elif pnl_rs >= TP_RS:
+            log(f'TP HIT  PnL=Rs.{pnl_rs:,.0f}','EXIT')
+            close_option_order(opt_sec_id,opt_symbol); position=None; opt_sec_id=None
+        elif st_flip:
+            log(f'ST FLIP EXIT  PnL=Rs.{pnl_rs:,.0f}','EXIT')
+            close_option_order(opt_sec_id,opt_symbol); position=None; opt_sec_id=None
+```
+
+**Delete this entire block and replace with the new code I gave.**
+
+---
+
+## After Editing Cell 2
+
+Re-run cells in this order:
+```
+▶ Cell 1  (settings)
+▶ Cell 2  (functions - your edit is here)
+▶ Cell 3  (fetch_candles update)
+▶ Cell 4  (test fetch)
+▶ Cell 5  (run_strategy)
